@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Proposal for Adity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0a0a0a; color: #d4af37; margin: 0; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        
+        #lock { position: fixed; inset: 0; background: #000; z-index: 10; display: flex; align-items: center; justify-content: center; }
+        
+        .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        
+        /* The Ring Box */
+        .box { width: 120px; height: 120px; border: 2px solid #d4af37; position: relative; cursor: pointer; transition: 0.5s; background: #111; margin-bottom: 50px; }
+        .box:hover { box-shadow: 0 0 50px #d4af37; transform: rotate(180deg); }
+        .diamond { font-size: 3rem; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+        /* Polaroid Gallery */
+        .gallery-title { font-family: 'Playfair Display'; font-size: 2.5rem; margin: 50px 0; border-bottom: 1px solid #d4af37; display: inline-block; }
+        
+        .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        
+        .polaroid {
+            background: #fff; padding: 10px 10px 30px 10px; width: 200px; 
+            color: #000; text-align: center; box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            transform: rotate(-2deg); transition: 0.3s;
+        }
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+        .polaroid:hover { transform: scale(1.1) rotate(0); z-index: 10; box-shadow: 0 0 50px #d4af37; }
+        
+        .crop-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border: 1px solid #ddd; }
+        .caption { font-family: 'Playfair Display'; margin-top: 10px; font-weight: bold; font-size: 1.1rem; }
+
+        .big-q { display: none; animation: fadeUp 1s forwards; }
+        @keyframes fadeUp { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+    </style>
+</head>
+<body>
+
+    <div id="lock">
+        <input type="password" placeholder="Password: adity" onkeyup="if(this.value.toLowerCase()=='adity') document.getElementById('lock').style.display='none'" style="background:none; border:none; border-bottom:1px solid gold; color:gold; text-align:center; font-size:1.5rem; outline:none;">
+    </div>
+
+    <div class="hero">
+        <div class="box" onclick="reveal()">
+            <div class="diamond">💍</div>
+        </div>
+        
+        <div class="big-q" id="proposal">
+            <h1 style="font-size: 3rem; margin: 0;">Adity, Will You Be Mine?</h1>
+            <button onclick="confettiEffect()" style="margin-top:20px; padding:10px 30px; background:#d4af37; border:none; font-weight:bold; cursor:pointer;">YES, FOREVER</button>
+        </div>
+    </div>
+
+    <div style="text-align:center;">
+        <h2 class="gallery-title">Our Future Memories</h2>
+        <div class="grid" id="gallery"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const promises = [
+            "To Hold You", "To Love You", "To Protect You", "To Annoy You", "To Kiss You",
+            "To Support You", "To Adore You", "Forever Us", "My Wife", "My Life",
+            "My Future", "My Home", "My Peace", "My Chaos", "My Everything",
+            "Only You", "Always", "Eternity", "Together", "Soulmates",
+            "Best Friend", "Partner", "Lover", "Destiny", "Fate", "ADITY"
+        ];
+
+        function reveal() {
+            document.getElementById('proposal').style.display = 'block';
+        }
+        
+        function confettiEffect() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#d4af37', '#ffffff'] });
+        }
+
+        const g = document.getElementById('gallery');
+        for(let i=1; i<=26; i++) {
+            g.innerHTML += `
+            <div class="polaroid">
+                <img src="img${i}.png" class="crop-img" loading="lazy">
+                <div class="caption">${promises[i-1]}</div>
+            </div>`;
+        }
+    </script>
+</body>
+</html>
